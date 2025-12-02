@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Tenant</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { max-width: 800px; margin: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        button { padding: 10px; background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #45a049; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daftar Tenant</h1>
+        <button onclick="window.location.href='register.html'">Tambah Tenant</button> <!-- Pindah halaman saat pencet Tambah -->
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Tenant Type</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                    <th>Booth Num</th>
+                    <th>Area SM</th>
+                </tr>
+            </thead>
+            <tbody id="tenantList">
+                <!-- Data akan diisi oleh JS -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Ambil data dari localStorage
+        let tenants = JSON.parse(localStorage.getItem('tenants')) || [];
+
+        // Fungsi untuk tampilkan list
+        function renderTenants() {
+            const tbody = document.getElementById('tenantList');
+            tbody.innerHTML = '';
+            tenants.forEach(tenant => {
+                const row = `<tr>
+                    <td>${tenant.id}</td>
+                    <td>${tenant.name}</td>
+                    <td>${tenant.tenant_type}</td>
+                    <td>${tenant.tenant_phone || '-'}</td>
+                    <td>${tenant.tenant_address || '-'}</td>
+                    <td>${tenant.booth_num || '-'}</td>
+                    <td>${tenant.area_sm || '-'}</td>
+                </tr>`;
+                tbody.innerHTML += row;
+            });
+        }
+
+        // Render list saat halaman load
+        renderTenants();
+    </script>
+</body>
+</html>

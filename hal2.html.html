@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PT INFOGLOBAL TEKNOLOGI SEMESTA</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        button { margin: 10px; padding: 10px 20px; background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #45a049; }
+        #tenantList { margin-top: 20px; }
+        .tenant { padding: 10px; border: 1px solid #ddd; margin: 5px 0; }
+        input { padding: 8px; margin: 5px; }
+    </style>
+</head>
+<body>
+    <h1>PT INFOGLOBAL TEKNOLOGI SEMESTA</h1>
+    
+    <!-- Tombol-tombol utama -->
+    <button onclick="searchTenant()">Search Tenant</button>
+    <button onclick="addTenantForm()">Tambah Tenant</button>
+    
+    <!-- Form untuk tambah tenant -->
+    <div id="addTenant" style="display: none;">
+        <h2>Tambah Tenant</h2>
+        <input type="text" id="tenantName" placeholder="Nama Tenant">
+        <input type="text" id="tenantDesc" placeholder="Deskripsi">
+        <button onclick="addTenant()">Tambah</button>
+    </div>
+    
+    <!-- Area untuk search -->
+    <div id="searchArea" style="display: none;">
+        <h2>Search Tenant</h2>
+        <input type="text" id="searchInput" placeholder="Cari nama tenant">
+        <button onclick="performSearch()">Cari</button>
+        <div id="searchResults"></div>
+    </div>
+
+    <script>
+        let tenants = []; // Array untuk menyimpan tenant (simulasi database)
+
+        function showTenantList() {
+            document.getElementById('tenantList').style.display = 'block';
+            document.getElementById('addTenant').style.display = 'none';
+            document.getElementById('searchArea').style.display = 'none';
+            displayTenants();
+        }
+
+        function displayTenants() {
+            const list = document.getElementById('tenants');
+            list.innerHTML = '';
+            tenants.forEach((tenant, index) => {
+                list.innerHTML += `<div class="tenant">${tenant.name}: ${tenant.desc} <button onclick="deleteTenant(${index})">Hapus</button></div>`;
+            });
+        }
+
+        function addTenantForm() {
+            document.getElementById('addTenant').style.display = 'block';
+            document.getElementById('tenantList').style.display = 'none';
+            document.getElementById('searchArea').style.display = 'none';
+        }
+
+        function addTenant() {
+            const name = document.getElementById('tenantName').value;
+            const desc = document.getElementById('tenantDesc').value;
+            if (name && desc) {
+                tenants.push({ name, desc });
+                document.getElementById('tenantName').value = '';
+                document.getElementById('tenantDesc').value = '';
+                alert('Tenant ditambahkan!');
+            } else {
+                alert('Isi semua field!');
+            }
+        }
+
+        function searchTenant() {
+            document.getElementById('searchArea').style.display = 'block';
+            document.getElementById('tenantList').style.display = 'none';
+            document.getElementById('addTenant').style.display = 'none';
+        }
+
+        function performSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const results = tenants.filter(tenant => tenant.name.toLowerCase().includes(query));
+            const resultsDiv = document.getElementById('searchResults');
+            resultsDiv.innerHTML = '';
+            results.forEach(tenant => {
+                resultsDiv.innerHTML += `<div class="tenant">${tenant.name}: ${tenant.desc}</div>`;
+            });
+        }
+
+        function saveTenants() {
+            // Simulasi penyimpanan (di dunia nyata, kirim ke server)
+            localStorage.setItem('tenants', JSON.stringify(tenants));
+            alert('Tenant disimpan!');
+        }
+
+        function deleteTenant(index) {
+            tenants.splice(index, 1);
+            displayTenants();
+        }
+
+        // Load data dari localStorage saat halaman dimuat
+        window.onload = () => {
+            const saved = localStorage.getItem('tenants');
+            if (saved) tenants = JSON.parse(saved);
+        };
+    </script>
+</body>
+</html>
